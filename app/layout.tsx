@@ -7,7 +7,7 @@ import Navbar from '@/components/navbar/Navbar'
 import Footer from '@/components/footer'
 
 import { CartProvider } from '@/context/cart-context'
-
+import SalePopup from '@/components/SalePopup'
 import './globals.css'
 
 /* ---------------- Fonts ---------------- */
@@ -283,12 +283,16 @@ export default function RootLayout({
         </noscript>
 
         <CartProvider>
-          <Navbar />
+  <Navbar />
 
-          <main className="min-h-screen overflow-hidden">{children}</main>
+  <SalePopup />
 
-          <Footer />
-        </CartProvider>
+  <main className="min-h-screen overflow-hidden">
+    {children}
+  </main>
+
+  <Footer />
+</CartProvider>
 
         <Analytics />
       </body>

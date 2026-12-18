@@ -59,7 +59,6 @@ export default function CategoryPageClient({
   initialProducts,
   categoryList,
   currentCategorySubcategories,
-  bannerTitle,
 }: CategoryPageClientProps) {
 
   // ── Filter / sort state ─────────────────────────────────────
@@ -71,8 +70,8 @@ export default function CategoryPageClient({
   const [selectedCategoryName, setSelectedCategoryName] = useState<string | null>(null)
   const [selectedSubcategory,  setSelectedSubcategory]  = useState<string | null>(null)
   const [showOnlyNew,          setShowOnlyNew]          = useState(false)
-  const [showOnlyBestseller,   setShowOnlyBestseller]   = useState(false)
-
+  const [showOnlyBestseller, setShowOnlyBestseller] = useState(false)
+  const [showOnlySale, setShowOnlySale] = useState(false)
   // ── Subcategories for current context ───────────────────────
   const availableSubcategories = useMemo<string[]>(() => {
     if (slug === 'all') {
@@ -107,6 +106,7 @@ export default function CategoryPageClient({
 
     if (showOnlyNew)        list = list.filter((p) => p.isNew)
     if (showOnlyBestseller) list = list.filter((p) => p.isBestseller)
+    if (showOnlySale) list = list.filter((p) => p.isSale)
 
     switch (sortBy) {
       case 'price-asc':  list.sort((a, b) => a.price - b.price);  break
@@ -129,6 +129,7 @@ export default function CategoryPageClient({
     selectedPriceRange,
     showOnlyNew,
     showOnlyBestseller,
+    showOnlySale,
     sortBy,
   ])
 
@@ -139,6 +140,7 @@ export default function CategoryPageClient({
     setSelectedSubcategory(null)
     setShowOnlyNew(false)
     setShowOnlyBestseller(false)
+    setShowOnlySale(false)
   }
 
   const activeFilterCount = [
@@ -147,6 +149,7 @@ export default function CategoryPageClient({
     selectedSubcategory  !== null,
     showOnlyNew,
     showOnlyBestseller,
+    showOnlySale,
   ].filter(Boolean).length
 
   const hasActiveFilters = activeFilterCount > 0
@@ -403,15 +406,22 @@ export default function CategoryPageClient({
                         active:  showOnlyBestseller,
                         toggle: () => setShowOnlyBestseller((v) => !v),
                       },
+                      {
+                        label: 'Sale',
+                        active: showOnlySale,
+                        toggle: () => setShowOnlySale((v) => !v),
+                      },
                     ].map(({ label, active, toggle }) => (
                       <button
                         key={label}
+                        aria-pressed={active}
+                        type="button"
                         onClick={toggle}
                         className={pillClass}
                         style={{
-                          background:  active ? '#DDF5F4' : 'white',
-                          color:       active ? '#2F7F7C' : '#6B6B6B',
-                          borderColor: active ? '#4FBDBA' : '#E7EEEE',
+                          background: label === 'Sale' ? (active ? '#BE123C' : '#FFF1F2') : active ? '#DDF5F4' : 'white',
+                          color: label === 'Sale' ? (active ? 'white' : '#BE123C') : active ? '#2F7F7C' : '#6B6B6B',
+                          borderColor: label === 'Sale' ? '#E11D48' : active ? '#4FBDBA' : '#E7EEEE',
                         }}
                       >
                         {label}
@@ -468,3 +478,4 @@ export default function CategoryPageClient({
     </div>
   )
 }
+
