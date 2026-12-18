@@ -227,6 +227,15 @@ export default function ProductCard({
                     FLAT {discount}% OFF
                   </span>
                 )}
+                {product.isSale && (
+  <span
+    className="px-2.5 md:px-3 py-1 bg-[#DC2626]
+    text-white text-[10px] md:text-xs font-bold
+    rounded-full shadow-sm uppercase tracking-wide"
+  >
+    SALE
+  </span>
+)}
                 {isNew && (
                   <span className="px-2.5 md:px-3 py-1 bg-[#4FBDBA] text-white text-[10px] md:text-xs font-bold rounded-full shadow-sm">
                     NEW
