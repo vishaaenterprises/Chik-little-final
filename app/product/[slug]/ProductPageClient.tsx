@@ -506,6 +506,20 @@ export default function ProductPageClient({
                     )
                   )}
                 </div>
+                {!isOOS && sanityProduct?.badge === "sale" && (
+  <div className="absolute top-5 right-5 z-10">
+    <span
+      className="inline-flex items-center gap-1.5
+      px-4 py-1.5 bg-gradient-to-r
+      from-[#E2434E] to-[#C92E3C]
+      text-white text-[11px] font-bold
+      uppercase tracking-wider rounded-full
+      shadow-[0_6px_16px_rgba(201,46,60,0.30)]"
+    >
+      SALE
+    </span>
+  </div>
+)}
 
                 {displayProduct.isBestseller && (
                   <div className="absolute top-5 right-5 z-10">
