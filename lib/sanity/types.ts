@@ -219,6 +219,7 @@ export interface LegacyProduct {
   subcategory?: string
   isNew?: boolean
   isBestseller?: boolean
+  isSale?: boolean
   /** When true, Add to Cart and purchase actions are disabled */
   outOfStock?: boolean
   shortDescription?: string
